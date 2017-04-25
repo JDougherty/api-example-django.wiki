@@ -1,8 +1,9 @@
 LandingPage
-  -> If authenticated, redirected to DashboardView
-  -> Otherwise, show the landing page with a button to login via DrChrono OAuth
+* If authenticated, redirected to CheckInView
+* Otherwise, show the landing page with a button to login via DrChrono OAuth
 
 DashboardView
+* Accessed directly after logging in
 * Shows all of todays appointments 
     * Each appointment must show patient name, appointment start/end time, and appointment status
         * If appointment status is ARRIVED
