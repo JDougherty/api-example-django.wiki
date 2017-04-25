@@ -24,9 +24,10 @@ CheckInView
     * **Set an auto-timeout on this page, if there is no activity for 30 seconds return to the search form**
     * If the appointment is not in a status that is eligible for Check-In, notify the user
     * If the appointment is in a status eligible for Check-In, show a button to Check-In the user
-        * **This button brings the patient to the detail verification page, i.e, VerifyRecordView**
+        * This button brings the patient to the detail verification page, i.e, VerifyRecordView
 
 VerifyRecordView
+* **Set an auto-timeout on this page, if there is no activity for 30 seconds return to the search form**
 * Loads the record of the patient checking in and displays it in a form for the patient to verify
 * Fields available in the API (italic are included in the form): _date_of_birth_, doctor, _gender_, _address_, _cell_phone_, chart_id, _city_, custom_demographics, _email_, _emergency_contact_name_, _emergency_contact_phone_, _emergency_contact_relation_, _employer_, _employer_address_, _employer_city_, _employer_state_, _employer_zip_code_, _ethnicity_, _first_name_, _home_phone_, _last_name_, _middle_name_, patient_photo, patient_photo_date, preferred_language, primary_care_physician, primary_insurance, _race_, _responsible_party_name_, _responsible_party_relation_, _responsible_party_phone_, _responsible_party_email_, secondary_insurance, _social_security_number_, _state_, tertiary_insurance, _zip_code_, id, offices, default_pharmacy, updated_at 
 * Includes a button for user (patient) to start over
