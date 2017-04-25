@@ -26,6 +26,10 @@ CheckInView
         * **This button brings the patient to the detail verification page, i.e, VerifyRecordView**
 
 VerifyRecordView
-* **Loads the record of the patient checking in and displays it in a form for the patient to verify**
+* Loads the record of the patient checking in and displays it in a form for the patient to verify
 * Fields available in the API (italic are included in the form): _date_of_birth_, doctor, _gender_, _address_, _cell_phone_, chart_id, _city_, custom_demographics, _email_, _emergency_contact_name_, _emergency_contact_phone_, _emergency_contact_relation_, _employer_, _employer_address_, _employer_city_, _employer_state_, _employer_zip_code_, _ethnicity_, _first_name_, _home_phone_, _last_name_, _middle_name_, patient_photo, patient_photo_date, preferred_language, primary_care_physician, primary_insurance, _race_, _responsible_party_name_, _responsible_party_relation_, _responsible_party_phone_, _responsible_party_email_, secondary_insurance, _social_security_number_, _state_, tertiary_insurance, _zip_code_, id, offices, default_pharmacy, updated_at 
-  
+* Includes a button for user (patient) to start over
+* When the form is submitted, the form is validated
+    * If the form is valid, the patient's record is updated with the form data. 
+        * If no errors occur with the patient record update, the appointment is marked as checked-in (status=Arrived) 
+    * If the form is not valid, the user is returned to the form page with errors indicated
