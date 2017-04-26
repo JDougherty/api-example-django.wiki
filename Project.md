@@ -35,6 +35,8 @@ DrChrono Kiosk is web application intended to be deployed to a computer kiosk. T
                 1. must show a button to Check-In, brings patient to Verify Records page 
             1. Else, if status is 'Arrived'
                 1. notify user that they have already checked-in
+            1. Else, if status i 'Completed'
+                1. must show a button to start a Check0out Survey, brings patient to Check Out Survey page
             1. Else 
                 1. notify user that their appointment is not eligible for check-in
             1. Should automatically redirect to Check In page after 30 seconds of inactivity
