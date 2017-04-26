@@ -7,7 +7,7 @@ DashboardView
 * Shows all of todays appointments 
     * Each appointment must show patient name, appointment start/end time, and appointment status
         * If appointment status is ARRIVED
-            * **Appointment must show how long the patient has been waiting, i.e, NOW - ARRIVED**
+            * Appointment must show how long the patient has been waiting, i.e, NOW - ARRIVED
             * Appointment must show a button to move the Appointment from ARRIVED to IN SESSION
         * If appointment status is IN SESSION
             * Appointment must show a button to move the Appointment from IN SESSION to COMPLETE
