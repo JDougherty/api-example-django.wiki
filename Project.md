@@ -8,9 +8,9 @@ DashboardView
     * Each appointment must show patient name, appointment start/end time, and appointment status
         * If appointment status is ARRIVED
             * **Appointment must show how long the patient has been waiting, i.e, NOW - ARRIVED**
-            * **Appointment must show a button to move the Appointment from ARRIVED to IN SESSION**
+            * Appointment must show a button to move the Appointment from ARRIVED to IN SESSION
         * If appointment status is IN SESSION
-            * **Appointment must show a button to move the Appointment from IN SESSION to COMPLETE**
+            * Appointment must show a button to move the Appointment from IN SESSION to COMPLETE
     * TBD: Sort order (chronological? should completed appointments be shown separately?) 
     * The DashboardView must have a way for the user (doctor) to bring up the "Patient Check-In Kiosk" page, i.e, CheckInView
 
