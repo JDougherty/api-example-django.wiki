@@ -1,37 +1,52 @@
-LandingPage
-* If authenticated, redirected to CheckInView
-* Otherwise, show the landing page with a button to login via DrChrono OAuth
 
-DashboardView
-* Accessed directly after logging in
-* Shows all of todays appointments 
-    * Each appointment must show patient name, appointment start/end time, and appointment status
-        * If appointment status is ARRIVED
-            * Appointment must show how long the patient has been waiting, i.e, NOW - ARRIVED
-            * Appointment must show a button to move the Appointment from ARRIVED to IN SESSION
-        * If appointment status is IN SESSION
-            * Appointment must show a button to move the Appointment from IN SESSION to COMPLETE
-    * TBD: Sort order (chronological? should completed appointments be shown separately?) 
-    * The DashboardView must have a way for the user (doctor) to bring up the "Patient Check-In Kiosk" page, i.e, CheckInView
+## Background
 
-CheckInView
-* By default, shows a blurb on patient self check-in and a form for a patient to locate their appointment
-    * Form is based on first name and last name, both are required
-* If no appointment is found, notify the user
-* If an appointment is found:
-    *  Show the appointment (patient name, appointment status, appointment start/end time) 
-    *  Show a button to return to the patient check-in page
-    * **Set an auto-timeout on this page, if there is no activity for 30 seconds return to the search form**
-    * If the appointment is not in a status that is eligible for Check-In, notify the user
-    * If the appointment is in a status eligible for Check-In, show a button to Check-In the user
-        * This button brings the patient to the detail verification page, i.e, VerifyRecordView
+DrChrono is a mobile-friendly Electronic Health Record system with a powerful API. This project, DrChrono Kiosk, is written for a DrChrono hackathon with [general requirements](https://github.com/JDougherty/api-example-django/blob/82b352dad2285eda35613944473e4d80128b81e4/docs/requirements.md) and a [skeleton project](https://github.com/JDougherty/api-example-django/tree/2569280d001205b2760d4be1d4c5eacfe1c94e97) provided by DrChrono. 
 
-VerifyRecordView
-* **Set an auto-timeout on this page, if there is no activity for 30 seconds return to the search form**
-* Loads the record of the patient checking in and displays it in a form for the patient to verify
-* Fields available in the API (italic are included in the form): _date_of_birth_, doctor, _gender_, _address_, _cell_phone_, chart_id, _city_, custom_demographics, _email_, _emergency_contact_name_, _emergency_contact_phone_, _emergency_contact_relation_, _employer_, _employer_address_, _employer_city_, _employer_state_, _employer_zip_code_, _ethnicity_, _first_name_, _home_phone_, _last_name_, _middle_name_, patient_photo, patient_photo_date, preferred_language, primary_care_physician, primary_insurance, _race_, _responsible_party_name_, _responsible_party_relation_, _responsible_party_phone_, _responsible_party_email_, secondary_insurance, _social_security_number_, _state_, tertiary_insurance, _zip_code_, id, offices, default_pharmacy, updated_at 
-* Includes a button for user (patient) to start over
-* When the form is submitted, the form is validated
-    * If the form is valid, the patient's record is updated with the form data. 
-        * If no errors occur with the patient record update, the appointment is marked as checked-in (status=Arrived) 
-    * If the form is not valid, the user is returned to the form page with errors indicated
+DrChrono Kiosk is web application intended to be deployed to a computer kiosk. The application allows patients to check themselves in to appointments and verify and update their demographic information electronically, as opposed to checkin in with a receptionist and writing information on paper forms. 
+
+## Requirements 
+
+1. Kiosk must integrate with DrChrono EHR Schedule
+1. Must provide a Landing page
+    1. Landing page must provide a way to authorize via DrChrono OAuth API
+        1. After authorizing, user (physician/office) must be directed to dashboard
+    1. Landing page must provide informative details about Kiosk
+    1. Landing page must redirect to Check In page if user is already authorized
+1. Must provide a doctor dashboard
+    1. Dashboard must display all of today's appointments
+        1. Each appointment must show: patient's name, appointment status, scheduled start time, scheduled end time, scheduled duration
+            1. If status == "Arrived"
+                1. must show **WAIT_TIME** 
+                1. must include "Begin Session" button to update appointment status
+            1. If status == "In Session"
+                1. must show **SESSION_RUNTIME** 
+                1. must show "End Session" button to update appointment status
+            1. if status == "Complete"
+                1. must show "**SESSION_RUNTIME** and **WAIT_TIME**
+    1. Dashboard must provide a way to "enter kiosk mode", i.e, load the Check In page
+    1. Dashboard should have a method to automatically/manually refresh the appointment data
+1. Must provide a self Check In page
+    1. Must provide a form to locate an appointment, searching by first/last name, both requireds
+        1. Search form must look for appointments with first/last name in all today's appointments
+        1. If appointment is found, 
+            1. must show the patient name, appointment status, scheduled start time, scheduled end time, scheduled duration, and a "Go Back" button to return to the start page
+            1. If status is 'Confirmed'
+                1. must show a button to Check-In, brings patient to Verify Records page 
+            1. Else, if status is 'Arrived'
+                1. notify user that they have already checked-in
+            1. Else 
+                1. notify user that their appointment is not eligible for check-in
+            1. Should automatically redirect to Check In page after 30 seconds of inactivity
+        1. If appointment is not found, notify user that no appointment was found
+        1. Any notifications should disappear after 30 seconds
+1. Must provide a Verify Records page
+    1. Must provide a form for the patient's record
+    1. Valid submitted form must:
+        1. update patient record
+        1. set appointment status to 'Arrived'
+    1. Must include a "start over" button, bringing the user back to the Check In page
+    1. Should automatically redirect to Check In page after 60 seconds of inactivity
+
+            
+            
